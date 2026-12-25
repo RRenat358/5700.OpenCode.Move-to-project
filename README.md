@@ -33,12 +33,16 @@
 
 ### Состав файлов и разрешения
 
+В репозитории исходники плагина лежат в подпапке `plugin/`:
+
 ```text
-move-to-project/
-├── plugin.toml   # манифест плагина (contract = "1.22")
-├── index.ts      # код плагина (CommonJS, без сборки и npm-зависимостей)
-├── README.md
-└── LICENSE       # MIT
+5700.OpenCode.Move-to-project/
+├── plugin/
+│   ├── plugin.toml   # манифест плагина (contract = "1.22")
+│   └── index.ts      # код плагина (CommonJS, без сборки и npm-зависимостей)
+├── .gitignore
+├── LICENSE           # MIT
+└── README.md
 ```
 
 - Единственное запрашиваемое разрешение: `capabilities = ["server-write"]`.
@@ -47,15 +51,24 @@ move-to-project/
 
 ### Установка и обновление
 
-1. Клонируйте репозиторий или скачайте архив ветки `master`:
+1. Клонируйте репозиторий (или скачайте архив ветки `master` через **Code → Download ZIP**):
 
    ```sh
    git clone https://github.com
    ```
 
-2. Скопируйте `plugin.toml` и `index.ts` в каталог плагина без пробелов и точек в пути:
-    - Windows: `%USERPROFILE%\.config\opencode\plugins\move-to-project\`
-    - macOS / Linux: `~/.config/opencode/plugins/move-to-project/`
+2. Создайте папку с точным именем `move-to-project` (без пробелов и точек в пути) и скопируйте в неё **только содержимое** папки `plugin/` (`plugin.toml` и `index.ts`), без `.gitignore`, `LICENSE` и `README.md`:
+   - Windows: `%USERPROFILE%\.config\opencode\plugins\move-to-project\`
+   - macOS / Linux: `~/.config/opencode/plugins/move-to-project/`
+
+   Итоговая структура на диске:
+
+   ```text
+   plugins/
+   └── move-to-project/
+       ├── plugin.toml
+       └── index.ts
+   ```
 
    Если вы храните плагины на другом диске в папке с пробелами или точками (например, на `D:`), привяжите стандартный каталог через Directory Junction в `cmd`:
 
@@ -63,7 +76,7 @@ move-to-project/
    mklink /J "%USERPROFILE%\.config\opencode\plugins" "D:\oc-plugins"
    ```
 
-3. Перезапустите OpenCode Desktop (или нажмите **Reload** в **Settings → Extensions → Plugins**) и подтвердите право `server-write` в диалоге доверия. Для обновления замените файлы и снова подтвердите изменившийся хеш.
+3. Перезапустите OpenCode Desktop (или нажмите **Reload** в **Settings → Extensions → Plugins**) и подтвердите право `server-write` в диалоге доверия. Для обновления замените `plugin.toml` и `index.ts` в папке `move-to-project` и снова подтвердите изменившийся хеш.
 
 ### Использование и удаление
 
@@ -105,12 +118,16 @@ The plugin talks directly to OpenCode host services with no LLM calls and no dir
 
 ### Files and permissions
 
+In this repository, the plugin files live inside `plugin/`:
+
 ```text
-move-to-project/
-├── plugin.toml   # plugin manifest (contract = "1.22")
-├── index.ts      # plugin entry (CommonJS, no build step or npm dependencies)
-├── README.md
-└── LICENSE       # MIT
+5700.OpenCode.Move-to-project/
+├── plugin/
+│   ├── plugin.toml   # plugin manifest (contract = "1.22")
+│   └── index.ts      # plugin entry (CommonJS, no build step or npm dependencies)
+├── .gitignore
+├── LICENSE           # MIT
+└── README.md
 ```
 
 - Single required capability: `capabilities = ["server-write"]`.
@@ -119,15 +136,24 @@ move-to-project/
 
 ### Install and update
 
-1. Clone the repository or download the `master` archive:
+1. Clone the repository (or download the `master` archive via **Code → Download ZIP**):
 
    ```sh
    git clone https://github.com
    ```
 
-2. Copy `plugin.toml` and `index.ts` into a plugin directory without spaces or dots in its path:
-    - Windows: `%USERPROFILE%\.config\opencode\plugins\move-to-project\`
-    - macOS / Linux: `~/.config/opencode/plugins/move-to-project/`
+2. Create a folder named exactly `move-to-project` (with no spaces or dots in its path) and copy **only the contents** of `plugin/` (`plugin.toml` and `index.ts`) into it, leaving out `.gitignore`, `LICENSE`, and `README.md`:
+   - Windows: `%USERPROFILE%\.config\opencode\plugins\move-to-project\`
+   - macOS / Linux: `~/.config/opencode/plugins/move-to-project/`
+
+   Resulting layout on disk:
+
+   ```text
+   plugins/
+   └── move-to-project/
+       ├── plugin.toml
+       └── index.ts
+   ```
 
    If you keep plugins on another drive under a path with spaces or dots (for example on `D:`), link the default folder with a Directory Junction in `cmd`:
 
@@ -135,7 +161,7 @@ move-to-project/
    mklink /J "%USERPROFILE%\.config\opencode\plugins" "D:\oc-plugins"
    ```
 
-3. Restart OpenCode Desktop (or click **Reload** in **Settings → Extensions → Plugins**) and approve `server-write` in the trust prompt. To update, replace the files and re-approve the updated hash.
+3. Restart OpenCode Desktop (or click **Reload** in **Settings → Extensions → Plugins**) and approve `server-write` in the trust prompt. To update, replace `plugin.toml` and `index.ts` inside `move-to-project` and re-approve the updated hash.
 
 ### Usage and uninstall
 
